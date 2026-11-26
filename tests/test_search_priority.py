@@ -24,7 +24,9 @@ class PriorityTests(unittest.IsolatedAsyncioTestCase):
              patch('agent.runner.PAUSE_FILE',Path(tmp)/'pause'), \
              patch('agent.runner.response_limit_active',return_value=limited), \
              patch('agent.runner.ENABLE_SEARCH',True),patch('agent.runner.ENABLE_CHATS',True), \
-             patch('agent.runner.ENABLE_FORMS',True),patch('agent.runner.notify',AsyncMock()):
+             patch('agent.runner.ENABLE_FORMS',True),patch('agent.runner.notify',AsyncMock()), \
+             patch('storage.db.get_forms_by_status',return_value=[]), \
+             patch('hh.reconcile.reconcile',AsyncMock()):
             await run_agent(asyncio.Event(),once=True)
         return events
 

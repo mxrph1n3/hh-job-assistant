@@ -14,6 +14,13 @@ from scripts.macos_service import build_plist
 
 
 class LogicTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        # Tests must not depend on a real candidate profile or resume.
+        for target, value in [('ai.profile.MY_RESUME_SUMMARY', 'Тестовый кандидат. Опыт CRM.'), ('ai.profile.RESUME_FILE', '')]:
+            mock = patch(target, value)
+            mock.start()
+            self.addCleanup(mock.stop)
+
     def draft(self, proposal='Предлагаю начать с аудита CRM и сегментации базы.'):
         return {'fact_ids':['CASE1'], 'proposal':proposal, 'code_word':'', 'code_word_source':'', 'missing_answers':[]}
 
