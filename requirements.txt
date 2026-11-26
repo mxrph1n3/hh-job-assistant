@@ -1,0 +1,9 @@
+playwright
+python-dotenv
+requests
+aiohttp
+playwright-stealth
+pyyaml
+
+certifi
+truststore>=0.10
